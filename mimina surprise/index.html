@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For My Mimina 💗</title>
+
+  <style>
+    :root{
+      /* White + lilies vibe */
+      --bg:#fbfbfd;
+      --card:#ffffff;
+      --muted:#5d5d72;
+      --text:#1b1b2a;
+
+      /* Soft floral palette */
+      --lav:#c7b2ff;      /* lavender */
+      --sage:#9bd9c3;     /* sage green */
+      --blush:#ff9dc9;    /* PINK heart accent */
+      --blush2:#ffd2e6;   /* pale blush */
+
+      --shadow: 0 20px 60px rgba(20,20,35,.12);
+      --radius: 22px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1100px 650px at 10% -10%, rgba(199,178,255,.35), transparent 55%),
+        radial-gradient(900px 600px at 95% 0%, rgba(155,217,195,.28), transparent 50%),
+        radial-gradient(900px 700px at 60% 110%, rgba(255,210,230,.30), transparent 55%),
+        linear-gradient(180deg, #ffffff, var(--bg));
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* soft “petal” overlay (lilies vibe) */
+    body:before{
+      content:"";
+      position:fixed;
+      inset:-2px;
+      pointer-events:none;
+      z-index:0;
+      background:
+        radial-gradient(20px 32px at 12% 18%, rgba(199,178,255,.18), transparent 65%),
+        radial-gradient(20px 32px at 22% 42%, rgba(155,217,195,.14), transparent 65%),
+        radial-gradient(20px 32px at 78% 22%, rgba(255,157,201,.14), transparent 65%),
+        radial-gradient(20px 32px at 88% 55%, rgba(199,178,255,.14), transparent 65%),
+        radial-gradient(20px 32px at 50% 82%, rgba(155,217,195,.12), transparent 65%);
+      opacity:.95;
+    }
+
+    /* Background canvas (floating petals) */
+    #petalCanvas{
+      position:fixed;
+      inset:0;
+      z-index:1;
+      pointer-events:none;
+      opacity:.55;
+    }
+
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:24px;
+      position:relative;
+      z-index:2;
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      padding:16px 0 8px;
+    }
+    .brand{display:flex; flex-direction:column; gap:4px;}
+    .brand h1{margin:0; font-size:22px; letter-spacing:.2px}
+    .brand p{margin:0; color:var(--muted); font-size:13px}
+
+    .pillrow{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end}
+    .pill{
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid rgba(20,20,35,.10);
+      background:rgba(255,255,255,.70);
+      padding:8px 10px;
+      border-radius:999px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero{
+      margin-top:18px;
+      border:1px solid rgba(20,20,35,.10);
+      background:linear-gradient(180deg, rgba(255,255,255,.90), rgba(255,255,255,.70));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(600px 240px at 30% 0%, rgba(199,178,255,.20), transparent 60%),
+        radial-gradient(560px 260px at 80% 20%, rgba(155,217,195,.16), transparent 60%),
+        radial-gradient(520px 220px at 55% 120%, rgba(255,157,201,.16), transparent 60%);
+      pointer-events:none;
+      opacity:.95;
+    }
+    .hero > *{position:relative}
+
+    .heroTop{
+      display:grid;
+      grid-template-columns: 1.4fr .6fr;
+      gap:18px;
+      align-items:start;
+    }
+    @media (max-width: 860px){
+      .heroTop{grid-template-columns:1fr}
+      .pillrow{justify-content:flex-start}
+    }
+
+    .big{font-size:34px; margin:0 0 10px; line-height:1.1;}
+    .sub{margin:0; color:var(--muted); font-size:14px; line-height:1.6;}
+    .ctaRow{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+
+    button{
+      border:0;
+      border-radius:14px;
+      padding:12px 14px;
+      font-weight:900;
+      cursor:pointer;
+      color:#1b1b2a;
+      background: linear-gradient(180deg, rgba(255,157,201,1), rgba(255,157,201,.80));
+      box-shadow: 0 12px 26px rgba(255,157,201,.20);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    button:hover{transform: translateY(-1px); filter:brightness(1.02)}
+    button.secondary{
+      color:#1b1b2a;
+      background: rgba(255,255,255,.75);
+      border:1px solid rgba(20,20,35,.12);
+      box-shadow:none;
+    }
+
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      border:1px solid rgba(20,20,35,.10);
+      background: rgba(255,255,255,.82);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .card:hover{ transform: translateY(-2px); border-color: rgba(255,157,201,.35); }
+
+    .card h2{margin:0 0 10px; font-size:18px; letter-spacing:.2px;}
+    .muted{color:var(--muted); font-size:13px; line-height:1.6}
+
+    /* Fade in */
+    .fadeIn{ animation: fadeInUp .8s ease both; }
+    @keyframes fadeInUp { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+
+    /* Quiz */
+    .q{
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(20,20,35,.10);
+      background: rgba(255,255,255,.65);
+      margin:12px 0;
+    }
+    .qTitle{font-weight:900; margin:0 0 10px}
+    .choices{display:grid; gap:8px}
+    .choice{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(20,20,35,.10);
+      background: rgba(255,255,255,.72);
+      color:var(--text);
+      cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease;
+      text-align:left;
+    }
+    .choice:hover{transform:translateY(-1px); border-color: rgba(255,157,201,.45)}
+    .tag{
+      font-size:11px;
+      color:#1b1b2a;
+      padding:4px 8px;
+      border-radius:999px;
+      font-weight:900;
+      display:none;
+      flex:0 0 auto;
+    }
+    .choice.correct{
+      border-color: rgba(155,217,195,.95);
+      background: rgba(155,217,195,.18);
+    }
+    .choice.wrong{
+      border-color: rgba(255,120,150,.95);
+      background: rgba(255,120,150,.14);
+    }
+    .choice.correct .tag{
+      display:inline-block;
+      background: rgba(155,217,195,.95);
+    }
+    .choice.wrong .tag{
+      display:inline-block;
+      background: rgba(255,120,150,.95);
+    }
+
+    .scoreRow{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      margin-top:10px;
+    }
+    .bar{
+      height:10px; border-radius:999px;
+      background: rgba(20,20,35,.08);
+      overflow:hidden;
+      flex:1;
+    }
+    .bar > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(255,157,201,1), rgba(199,178,255,1));
+      transition: width .5s ease;
+    }
+    .miniBtn{
+      padding:10px 12px;
+      border-radius:14px;
+      font-weight:900;
+      background: rgba(255,255,255,.75);
+      border:1px solid rgba(20,20,35,.12);
+      color:#1b1b2a;
+      box-shadow:none;
+    }
+
+    /* Memories */
+    .memoryTop{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+    .imgBox{
+      margin-top:12px;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(20,20,35,.10);
+      background: rgba(255,255,255,.70);
+      aspect-ratio: 16/10;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .imgBox img{width:100%; height:100%; object-fit:cover; display:block;}
+    input[type="text"]{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(20,20,35,.12);
+      background: rgba(255,255,255,.78);
+      color:var(--text);
+      outline:none;
+    }
+    input[type="text"]::placeholder{color: rgba(93,93,114,.72)}
+    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .feedback{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(20,20,35,.10);
+      background: rgba(255,255,255,.72);
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+      min-height:44px;
+    }
+
+    /* Timeline */
+    .timeline{margin-top:10px; display:grid; gap:10px;}
+    .event{
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid rgba(20,20,35,.10);
+      background: rgba(255,255,255,.70);
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--sage);
+      box-shadow:0 0 0 6px rgba(155,217,195,.16);
+      margin-top:6px;
+      flex:0 0 auto;
+    }
+    .event h3{margin:0; font-size:14px}
+    .event p{margin:4px 0 0; color:var(--muted); font-size:13px; line-height:1.5}
+    .date{
+      font-weight:900;
+      color: #6b5dd6;
+      font-size:12px;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+      margin-left:auto;
+      opacity:.9;
+      white-space:nowrap;
+    }
+
+    /* Final lock */
+    .lock{
+      margin-top:16px;
+      padding:14px;
+      border-radius:18px;
+      border:1px dashed rgba(20,20,35,.18);
+      background: rgba(255,255,255,.68);
+    }
+    .final{
+      display:none;
+      margin-top:14px;
+      padding:16px;
+      border-radius:18px;
+      border:1px solid rgba(255,157,201,.45);
+      background:
+        radial-gradient(500px 180px at 30% 0%, rgba(255,157,201,.18), transparent 60%),
+        rgba(255,255,255,.78);
+      box-shadow: 0 20px 60px rgba(255,157,201,.12);
+    }
+    .final h2{margin:0 0 6px; font-size:22px}
+    .final p{margin:0; color:var(--muted); line-height:1.7}
+
+    footer{margin:18px 0 8px; color:rgba(93,93,114,.72); font-size:12px; text-align:center;}
+
+    /* Intro overlay */
+    #intro{
+      position:fixed;
+      inset:0;
+      z-index:9998;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      background:
+        radial-gradient(900px 500px at 30% 0%, rgba(199,178,255,.26), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(155,217,195,.20), transparent 60%),
+        rgba(255,255,255,.68);
+      backdrop-filter: blur(10px);
+    }
+    #introCard{
+      width:min(540px, 100%);
+      border-radius:28px;
+      border:1px solid rgba(20,20,35,.12);
+      background: rgba(255,255,255,.78);
+      box-shadow: var(--shadow);
+      padding:18px;
+      text-align:center;
+    }
+    #introCard h2{margin:0 0 8px; font-size:22px}
+    #introCard p{margin:0 0 14px; color:var(--muted); line-height:1.6}
+    #intro small{color:rgba(93,93,114,.78)}
+    #intro.fadeOut{ animation: introFade .55s ease forwards; }
+    @keyframes introFade{ to{ opacity:0; pointer-events:none; } }
+
+    /* Music button */
+    #musicBtn{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:9999;
+      border-radius:999px;
+      padding:10px 14px;
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating petals -->
+  <canvas id="petalCanvas"></canvas>
+
+  <!-- Intro overlay -->
+  <div id="intro">
+    <div id="introCard" class="fadeIn">
+      <h2>Hi Mimina 💗</h2>
+      <p>
+        I made a tiny world of us.<br/>
+        Tap to start… and enjoy the lilies vibe
+      </p>
+      <button id="startBtn">Tap to start 🐷</button>
+      <div style="margin-top:10px"><small>(Best with sound on)</small></div>
+    </div>
+  </div>
+
+  <!-- Song -->
+  <audio id="bgSong" src="assets/hometown-glory.mp3" preload="auto" loop></audio>
+  <button id="musicBtn" class="secondary">♫ Play Adele</button>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>For My Mimina 💗</h1>
+        <p>Games, memories, and a surprise at the end.</p>
+      </div>
+      <div class="pillrow">
+        <div class="pill">lilies vibe</div>
+        <div class="pill">Boras</div>
+        <div class="pill">love mode</div>
+      </div>
+    </header>
+
+    <section class="hero fadeIn">
+      <div class="heroTop">
+        <div>
+          <h2 class="big">Hey Mimina… ready for a little adventure?</h2>
+          <p class="sub">
+            Answer the couple questions, solve the photo memories, and unlock the final message.
+          </p>
+          <div class="ctaRow">
+            <button id="scrollGames">Start the games</button>
+            <button class="secondary" id="scrollTimeline">Go to our timeline</button>
+          </div>
+        </div>
+
+        <div class="card" style="box-shadow:none; background:rgba(255,255,255,.72)">
+          <h2>Unlock progress</h2>
+          <p class="muted" style="margin:0">Finish both mini games to unlock the final message.</p>
+          <div class="scoreRow" style="margin-top:12px">
+            <span style="font-size:12px; color:var(--muted); font-weight:900">Progress</span>
+            <span id="progressText" style="font-size:12px; color:var(--muted); font-weight:900">0 / 2</span>
+          </div>
+          <div class="bar" style="margin-top:8px">
+            <div id="progressBar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid fadeIn" id="games">
+      <!-- QUIZ -->
+      <div class="card" id="quizCard">
+        <h2>Mini Game 1: Couple Questions</h2>
+        <p class="muted">Some questions have a right answer 😌</p>
+        <div id="quiz"></div>
+
+        <div class="scoreRow">
+          <button class="miniBtn" id="resetQuiz">Reset</button>
+          <div style="text-align:right">
+            <div style="font-weight:900" id="quizScore">Score: 0 / 0</div>
+            <div class="muted" id="quizHint" style="margin-top:2px">Pick an answer to begin.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMORIES -->
+      <div class="card" id="memoryCard">
+        <div class="memoryTop">
+          <div>
+            <h2 style="margin:0 0 6px">Mini Game 2: Photo Memories</h2>
+            <p class="muted" style="margin:0">
+              Look at the photo and type what happened / where it was. Close enough counts.
+            </p>
+          </div>
+          <button class="miniBtn" id="nextMemory">Next photo</button>
+        </div>
+
+        <div class="imgBox">
+          <img id="memoryImg" alt="Our memory" src="" />
+        </div>
+
+        <div style="margin-top:12px" class="row">
+          <input id="memoryInput" type="text" placeholder="Type your answer… (Barcelona / Arcade / Brussels…)" />
+          <button id="checkMemory">Check</button>
+        </div>
+
+        <div class="feedback" id="memoryFeedback">Tip: Try a place, a date, or what we were doing.</div>
+
+        <div class="scoreRow">
+          <button class="miniBtn" id="resetMemory">Reset</button>
+          <div style="text-align:right">
+            <div style="font-weight:900" id="memoryScore">Solved: 0</div>
+            <div class="muted" id="memoryHint" style="margin-top:2px">Solve at least 6 photos to finish this game.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="card fadeIn" id="timelineSection" style="margin-top:16px">
+      <h2>Our Timeline</h2>
+      <p class="muted">Little checkpoints I never want to forget.</p>
+
+      <div class="timeline" id="timeline"></div>
+
+      <div class="lock">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <div style="font-weight:900">Final message</div>
+            <div class="muted">Unlock by finishing both mini games.</div>
+          </div>
+          <button class="secondary" id="tryUnlock">Unlock</button>
+        </div>
+
+        <div class="final" id="finalMessage">
+          <h2>I love you ma Mimina 💗</h2>
+          <p>
+            Let’s continue this adventure — step by step — in a straight line, together,
+            until we build our little family… and grow old holding hands.
+            <br><br>
+            Always you. Always us.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>Built with love 💗</footer>
+  </div>
+
+  <script>
+    // =========================
+    // SONG
+    // Put the mp3 file here:
+    //   mimina-surprise/assets/hometown-glory.mp3
+    // =========================
+
+    // Quiz data with correct answers
+    // correctIndex is the RIGHT answer (0-based)
+    const QUIZ_DATA = [
+      { q:"What do you call me the most?", choices:["Amouna","Bubby","Bonif","All of them depending on my mood"], correctIndex: 3 },
+      { q:"Where was our first real date?", choices:["A restaurant","A parc d’attraction","A café","A beach"], correctIndex: 1 },
+      { q:"Which word is OUR inside joke?", choices:["Burk","Yalla","Habibi","LOL"], correctIndex: 0 },
+      { q:"Brussels memory check: what happened?", choices:[
+        "A woman was rude to you, I defended you, then we laughed after",
+        "We got lost and panicked",
+        "We missed our train",
+        "We fought (never)"
+      ], correctIndex: 0 },
+      { q:"Your comfort meal when we’re together is…", choices:["McNuggets","Pizza","Pasta","Salad"], correctIndex: 0 },
+      { q:"What’s my favorite thing you do?", choices:["When you are too clingy", "When you ignore me", "When you’re late", "When you steal my food"], correctIndex: 0 },
+      { q:"When was your ‘damn I’m in love’ moment with me?", choices:["Keep it in your heart", "Tell me later", "You already know", "All are correct"], correctIndex: 3 },
+      { q:"When I’m choosing a vibe… which one is most ‘us’?", choices:["Late night talks + laughs","Random adventures","Food dates","All of the above"], correctIndex: 3 }
+    ];
+
+    // Memories
+    const MEMORIES = [
+      { src:"assets/memory1.jpg", prompt:"Our first real night together. What was special about this day?", answers:["first time","first night","first time together","special night","first"] },
+      { src:"assets/memory2.jpg", prompt:"What were we celebrating here?", answers:["1 year","one year","anniversary","late anniversary","1 year anniversary","one year anniversary"] },
+      { src:"assets/memory3.jpg", prompt:"Where did we go this day?", answers:["arcade","games","game","gaming"] },
+      { src:"assets/memory4.jpg", prompt:"Where were we (and with who)?", answers:["restaurant","dinner","friends","with friends","group"] },
+      { src:"assets/memory5.jpg", prompt:"Which city was this?", answers:["barcelona","spain"] },
+      { src:"assets/memory6.jpg", prompt:"What were we doing?", answers:["night ride","car ride","drive","night drive","driving"] },
+      { src:"assets/memory7.jpg", prompt:"Who were we playing with?", answers:["padel","paddle","friends","another couple","double","couple"] },
+      { src:"assets/memory8.jpg", prompt:"Where was our first trip together?", answers:["brussels","belgium"] }
+    ];
+
+    // Timeline
+    const TIMELINE = [
+      { date:"Memory 1", title:"First real night together", note:"A moment I’ll always keep close." },
+      { date:"Year 1+", title:"Our 1-year late anniversary", note:"Cake, flowers, and you — perfect." },
+      { date:"Fun day", title:"Arcade date", note:"We were childish and I loved it." },
+      { date:"Night out", title:"Restaurant with friends", note:"Still… I only looked at you." },
+      { date:"Trip", title:"Barcelona", note:"Travel hits different with you." },
+      { date:"Vibes", title:"Night car ride", note:"Us + music + the road = peace." },
+      { date:"Sport", title:"Padel with our friends", note:"Power couple energy 😌" },
+      { date:"First trip", title:"Brussels", note:"The start of our travel story." }
+    ];
+
+    const REQUIREMENTS = {
+      quizMinCorrect: 6,
+      memoriesMinSolved: 6
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // Floating petals background
+    (function petals(){
+      const canvas = $("petalCanvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, dpr, petals;
+
+      function resize(){
+        dpr = devicePixelRatio || 1;
+        w = canvas.width = Math.floor(window.innerWidth * dpr);
+        h = canvas.height = Math.floor(window.innerHeight * dpr);
+        canvas.style.width = window.innerWidth + "px";
+        canvas.style.height = window.innerHeight + "px";
+        petals = Array.from({length: 36}, () => makePetal());
+      }
+
+      function makePetal(){
+        return {
+          x: Math.random()*w,
+          y: Math.random()*h,
+          r: (10 + Math.random()*14) * dpr,
+          s: (0.25 + Math.random()*0.7) * dpr,
+          a: 0.16 + Math.random()*0.24,
+          drift: (-0.6 + Math.random()*1.2) * dpr,
+          rot: Math.random()*Math.PI,
+          rotSpd: (-0.02 + Math.random()*0.04),
+          tint: Math.random() < 0.45 ? "lav" : (Math.random() < 0.6 ? "sage" : "blush")
+        };
+      }
+
+      function color(t){
+        if(t==="lav") return `rgba(199,178,255,1)`;
+        if(t==="sage") return `rgba(155,217,195,1)`;
+        return `rgba(255,157,201,1)`;
+      }
+
+      function drawPetal(p){
+        ctx.save();
+        ctx.globalAlpha = p.a;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.beginPath();
+        const r = p.r;
+        ctx.moveTo(0, -r);
+        ctx.bezierCurveTo(r*0.9, -r*0.6, r*0.9, r*0.6, 0, r);
+        ctx.bezierCurveTo(-r*0.9, r*0.6, -r*0.9, -r*0.6, 0, -r);
+        ctx.closePath();
+        ctx.fillStyle = color(p.tint);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function tick(){
+        ctx.clearRect(0,0,w,h);
+        petals.forEach(p => {
+          p.y += p.s;
+          p.x += p.drift * 0.10;
+          p.rot += p.rotSpd;
+          if(p.y > h + 60) { p.y = -60; p.x = Math.random()*w; }
+          if(p.x < -80) p.x = w + 80;
+          if(p.x > w + 80) p.x = -80;
+          drawPetal(p);
+        });
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      tick();
+    })();
+
+    // Confetti
+    function confettiEmoji({emoji=["💗"], count=80} = {}){
+      for(let i=0;i<count;i++){
+        const s = document.createElement("span");
+        s.textContent = emoji[Math.floor(Math.random()*emoji.length)];
+        s.style.position = "fixed";
+        s.style.left = (Math.random()*100) + "vw";
+        s.style.top = "-10px";
+        s.style.fontSize = (12 + Math.random()*18) + "px";
+        s.style.zIndex = 9999;
+        s.style.pointerEvents = "none";
+        const drift = (-40 + Math.random()*80);
+        const dur = (1.8 + Math.random()*1.6);
+        s.style.transition = `transform ${dur}s ease, top ${dur}s ease, opacity ${dur}s ease`;
+        document.body.appendChild(s);
+        requestAnimationFrame(() => {
+          s.style.opacity = "0";
+          s.style.top = "110vh";
+          s.style.transform = `translateX(${drift}px) rotate(${Math.random()*260}deg)`;
+        });
+        setTimeout(()=>s.remove(), dur*1000);
+      }
+    }
+    const pigConfetti = () => confettiEmoji({ emoji:["🐷","🐽","💗","✨"], count: 90 });
+    const loveConfetti = () => confettiEmoji({ emoji:["💗","✨","💗","💗"], count: 90 });
+
+    // Music
+    const song = $("bgSong");
+    const musicBtn = $("musicBtn");
+    let isPlaying = false;
+
+    musicBtn.addEventListener("click", async () => {
+      try{
+        if(!isPlaying){
+          await song.play();
+          isPlaying = true;
+          musicBtn.textContent = "⏸ Pause";
+        }else{
+          song.pause();
+          isPlaying = false;
+          musicBtn.textContent = "♫ Play Adele";
+        }
+      }catch(e){
+        alert("Tap again to start the music 💗");
+      }
+    });
+
+    // Smooth scroll
+    $("scrollGames").addEventListener("click", () => $("games").scrollIntoView({behavior:"smooth"}));
+    $("scrollTimeline").addEventListener("click", () => $("timelineSection").scrollIntoView({behavior:"smooth"}));
+
+    // Timeline render
+    const timelineEl = $("timeline");
+    TIMELINE.forEach(ev => {
+      const div = document.createElement("div");
+      div.className = "event";
+      div.innerHTML = `
+        <div class="dot"></div>
+        <div>
+          <h3>${ev.title}</h3>
+          <p>${ev.note}</p>
+        </div>
+        <div class="date">${ev.date}</div>
+      `;
+      timelineEl.appendChild(div);
+    });
+
+    // Quiz render (right/wrong)
+    const quizEl = $("quiz");
+    let quizAnswered = new Array(QUIZ_DATA.length).fill(false);
+    let quizCorrect = new Array(QUIZ_DATA.length).fill(false);
+
+    function renderQuiz(){
+      quizEl.innerHTML = "";
+      QUIZ_DATA.forEach((item, qi) => {
+        const box = document.createElement("div");
+        box.className = "q";
+        box.innerHTML = `<p class="qTitle">${qi+1}. ${item.q}</p>`;
+        const choices = document.createElement("div");
+        choices.className = "choices";
+
+        item.choices.forEach((ch, ci) => {
+          const btn = document.createElement("button");
+          btn.className = "choice";
+          btn.type = "button";
+          btn.innerHTML = `<span>${ch}</span><span class="tag"></span>`;
+          btn.addEventListener("click", () => choose(qi, ci, choices));
+          choices.appendChild(btn);
+        });
+
+        box.appendChild(choices);
+        quizEl.appendChild(box);
+      });
+      updateQuizScore();
+    }
+
+    function choose(qi, ci, choicesEl){
+      if(quizAnswered[qi]) return;
+      quizAnswered[qi] = true;
+
+      const correct = (ci === QUIZ_DATA[qi].correctIndex);
+      quizCorrect[qi] = correct;
+
+      [...choicesEl.children].forEach((b, idx) => {
+        b.disabled = true;
+        if(idx === ci){
+          if(correct){
+            b.classList.add("correct");
+            b.querySelector(".tag").textContent = "Correct";
+          } else {
+            b.classList.add("wrong");
+            b.querySelector(".tag").textContent = "Wrong";
+          }
+        } else {
+          b.style.opacity = .75;
+        }
+      });
+
+      $("quizHint").textContent = correct ? "Correct 💗" : "Wrong 💗";
+      updateQuizScore();
+      updateProgress();
+    }
+
+    function updateQuizScore(){
+      const total = QUIZ_DATA.length;
+      const correctCount = quizCorrect.filter(Boolean).length;
+      $("quizScore").textContent = `Score: ${correctCount} / ${total}`;
+    }
+
+    function quizPassed(){
+      return quizCorrect.filter(Boolean).length >= REQUIREMENTS.quizMinCorrect;
+    }
+
+    $("resetQuiz").addEventListener("click", () => {
+      quizAnswered = new Array(QUIZ_DATA.length).fill(false);
+      quizCorrect = new Array(QUIZ_DATA.length).fill(false);
+      $("quizHint").textContent = "Pick an answer to begin.";
+      renderQuiz();
+      updateProgress();
+    });
+
+    // Memories game
+    let memoryIndex = 0;
+    let solvedSet = new Set();
+
+    function loadMemory(idx){
+      const m = MEMORIES[idx];
+      $("memoryImg").src = m.src;
+      $("memoryImg").alt = m.prompt || "Our memory";
+      $("memoryFeedback").textContent = m.prompt || "What happened here?";
+      $("memoryInput").value = "";
+      $("memoryInput").focus();
+    }
+
+    function normalize(s){
+      return (s||"")
+        .toLowerCase()
+        .replace(/\s+/g," ")
+        .replace(/[^\p{L}\p{N}\/\-\s]/gu,"")
+        .trim();
+    }
+
+    function checkMemory(){
+      const m = MEMORIES[memoryIndex];
+      const user = normalize($("memoryInput").value);
+      if(!user){
+        $("memoryFeedback").textContent = "Type something first 💗";
+        return;
+      }
+      const ok = m.answers.some(a => user.includes(normalize(a)));
+      if(ok){
+        solvedSet.add(memoryIndex);
+        $("memoryFeedback").textContent = "Correct 💗";
+      } else {
+        $("memoryFeedback").textContent = "Wrong — try another wording 💗";
+      }
+      updateMemoryScore();
+      updateProgress();
+    }
+
+    function nextMemory(){
+      memoryIndex = (memoryIndex + 1) % MEMORIES.length;
+      loadMemory(memoryIndex);
+    }
+
+    $("checkMemory").addEventListener("click", checkMemory);
+    $("memoryInput").addEventListener("keydown", (e) => { if(e.key === "Enter") checkMemory(); });
+    $("nextMemory").addEventListener("click", nextMemory);
+
+    $("resetMemory").addEventListener("click", () => {
+      solvedSet = new Set();
+      memoryIndex = 0;
+      loadMemory(memoryIndex);
+      updateMemoryScore();
+      updateProgress();
+    });
+
+    function updateMemoryScore(){
+      $("memoryScore").textContent = `Solved: ${solvedSet.size}`;
+    }
+
+    function memoriesPassed(){
+      return solvedSet.size >= REQUIREMENTS.memoriesMinSolved;
+    }
+
+    // Progress + Unlock
+    function updateProgress(){
+      const done = [quizPassed(), memoriesPassed()].filter(Boolean).length;
+      $("progressText").textContent = `${done} / 2`;
+      $("progressBar").style.width = (done/2*100) + "%";
+    }
+
+    function tryUnlock(){
+      const qOk = quizPassed();
+      const mOk = memoriesPassed();
+
+      if(qOk && mOk){
+        $("finalMessage").style.display = "block";
+        loveConfetti();
+
+        // Start music on unlock (user clicked Unlock => allowed)
+        if(!isPlaying){
+          song.play().then(() => {
+            isPlaying = true;
+            musicBtn.textContent = "⏸ Pause";
+          }).catch(()=>{});
+        }
+
+        $("finalMessage").scrollIntoView({behavior:"smooth", block:"center"});
+        return;
+      }
+
+      let msg = "Not unlocked yet 💗\n\n";
+      msg += qOk ? "✅ Quiz: done\n" : `❌ Quiz: get at least ${REQUIREMENTS.quizMinCorrect} correct\n`;
+      msg += mOk ? "✅ Photos: done\n" : `❌ Photos: solve at least ${REQUIREMENTS.memoriesMinSolved}\n`;
+      alert(msg);
+    }
+
+    $("tryUnlock").addEventListener("click", tryUnlock);
+
+    // Intro: pig confetti + try start music
+    $("startBtn").addEventListener("click", async () => {
+      pigConfetti();
+
+      try{
+        await song.play();
+        isPlaying = true;
+        musicBtn.textContent = "⏸ Pause";
+      }catch(e){
+        // If blocked, she can press Play Adele
+      }
+
+      const intro = $("intro");
+      intro.classList.add("fadeOut");
+      setTimeout(()=> intro.remove(), 600);
+      setTimeout(()=> $("games").scrollIntoView({behavior:"smooth"}), 250);
+    });
+
+    // Init
+    renderQuiz();
+    loadMemory(memoryIndex);
+    updateMemoryScore();
+    updateProgress();
+  </script>
+</body>
+</html>
